@@ -1,0 +1,116 @@
+/* SUCMS stylesheet */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f4f6fa;
+    -fx-accent: #2457c5;
+    -fx-focus-color: #2457c5;
+}
+
+/* ---------- login ---------- */
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #1d3f8f, #3b7dd8);
+}
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 30 34 26 34;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 24, 0.2, 0, 6);
+}
+.logo {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d3f8f;
+}
+.subtitle {
+    -fx-text-fill: #5b6474;
+    -fx-font-size: 14px;
+}
+
+/* ---------- dashboard ---------- */
+.header {
+    -fx-background-color: linear-gradient(to right, #1d3f8f, #2f6bd0);
+}
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+.header-sub {
+    -fx-text-fill: #dfe8ff;
+}
+.role-badge {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-text-fill: white;
+    -fx-padding: 4 12 4 12;
+    -fx-background-radius: 12;
+    -fx-font-weight: bold;
+}
+.status-bar {
+    -fx-background-color: #e6eaf2;
+    -fx-border-color: #cfd6e3 transparent transparent transparent;
+}
+.tab-pane .tab {
+    -fx-padding: 4 14 4 14;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-font-weight: bold;
+}
+.module-scroll, .module-scroll > .viewport {
+    -fx-background-color: #f4f6fa;
+}
+
+/* ---------- cards & text ---------- */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #dde3ee;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d3f8f;
+}
+.hint {
+    -fx-text-fill: #6b7385;
+    -fx-font-size: 12px;
+}
+.mono {
+    -fx-font-family: "Menlo", "Consolas", "Monospaced";
+    -fx-font-size: 12px;
+}
+.big-number {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d3f8f;
+}
+
+/* ---------- buttons ---------- */
+.button.primary {
+    -fx-background-color: #2457c5;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+}
+.button.primary:hover {
+    -fx-background-color: #1d47a3;
+}
+
+/* ---------- highlighted rows ---------- */
+.table-row-cell.overdue-row {
+    -fx-background-color: #fde2e1;
+}
+.table-row-cell.overdue-row:selected {
+    -fx-background-color: #e57373;
+}
+.list-view .list-cell.note-overdue { -fx-text-fill: #b3261e; -fx-font-weight: bold; }
+.list-view .list-cell.note-reminder { -fx-text-fill: #9a6700; }
+.list-view .list-cell.note-event { -fx-text-fill: #1d6b2f; }
+.list-view .list-cell.note-course { -fx-text-fill: #1d3f8f; }
+.list-view .list-cell:filled:selected { -fx-text-fill: white; }
+
+/* keep combo-box text dark */
+.combo-box .list-cell { -fx-text-fill: #1f2430; }
+.combo-box-base .text-input .prompt-text, .combo-box .list-cell:empty { -fx-text-fill: #8a93a5; }

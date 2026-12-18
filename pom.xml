@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.sucms</groupId>
+    <artifactId>SUCMS</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+    <name>SUCMS - Smart University Campus Management System</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+        <javafx.version>25.0.5</javafx.version>
+        <mainClass>com.sucms.ui.MainApp</mainClass>
+        <javafx.debugArg>-Dsucms.debug=false</javafx.debugArg>
+    </properties>
+
+    <dependencies>
+        <!-- JavaFX is the only dependency (required by the project statement) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <!-- mvn javafx:run  (this is what NetBeans' Run button calls, see nbactions.xml) -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>${mainClass}</mainClass>
+                    <!-- JDK 24+: allow JavaFX to load its native libraries without a warning -->
+                    <options>
+                        <option>--enable-native-access=javafx.graphics</option>
+                        <!-- replaced by the debugger agent when NetBeans runs Debug (see nbactions.xml) -->
+                        <option>${javafx.debugArg}</option>
+                    </options>
+                </configuration>
+            </plugin>
+            <!-- mvn exec:java  runs the automated test cases -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>com.sucms.tests.SystemTests</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

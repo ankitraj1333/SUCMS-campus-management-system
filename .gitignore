@@ -1,0 +1,15 @@
+# Maven build output
+target/
+
+# IDE files
+nbproject/private/
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Reports kept out of the public repo
+*.pdf

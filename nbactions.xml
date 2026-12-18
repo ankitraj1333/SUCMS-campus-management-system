@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <action>
+        <actionName>run</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>clean</goal>
+            <goal>javafx:run</goal>
+        </goals>
+    </action>
+    <action>
+        <actionName>debug</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>clean</goal>
+            <goal>javafx:run</goal>
+        </goals>
+        <properties>
+            <javafx.debugArg>-agentlib:jdwp=transport=dt_socket,server=n,address=${jpda.address}</javafx.debugArg>
+        </properties>
+    </action>
+    <action>
+        <actionName>CUSTOM-run-tests</actionName>
+        <displayName>Run SUCMS Test Cases</displayName>
+        <goals>
+            <goal>compile</goal>
+            <goal>exec:java</goal>
+        </goals>
+    </action>
+</actions>

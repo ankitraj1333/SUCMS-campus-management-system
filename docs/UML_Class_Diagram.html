@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUCMS Class Diagram</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1f2430; --muted: #5b6474; }
+  body { background: var(--bg); color: var(--fg); font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { color: var(--muted); margin: 0 0 18px; }
+  .diagram { overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>SUCMS — UML Class Diagram</h1>
+<p>Open this file in a browser (needs internet once to load the diagram library), then take a screenshot or use Print → Save as PDF for your report.</p>
+<div class="diagram">
+<pre class="mermaid">
+classDiagram
+direction TB
+
+class User {
+  <<abstract>>
+  -String userId
+  -String name
+  -String email
+  -String phone
+  -String password
+  +getRole()* Role
+  +getDashboardMessage()* String
+  +displayProfile() String
+  +checkPassword(String) boolean
+}
+class LibraryMember {
+  <<abstract>>
+  +getMaxBooksAllowed()* int
+  +getLoanPeriodDays()* int
+}
+class Student {
+  -String rollNumber
+  -String department
+  -int semester
+  -ArrayList~AcademicRecord~ academicRecords
+  +calculateAverage() double
+  +calculateGpa() double
+  +displayRecord() String
+}
+class Faculty {
+  -String employeeId
+  -String department
+  -String designation
+  -ArrayList~String~ coursesHandled
+  +handlesCourse(String) boolean
+}
+class Librarian {
+  -String employeeId
+  -String shift
+}
+class EventCoordinator {
+  -String department
+  -String clubName
+}
+class Administrator {
+  -String office
+}
+
+User <|-- LibraryMember
+LibraryMember <|-- Student
+LibraryMember <|-- Faculty
+User <|-- Librarian
+User <|-- EventCoordinator
+User <|-- Administrator
+
+class Course {
+  -String courseCode
+  -String courseName
+  -int credits
+  -int capacity
+  -int minSemester
+  +isFull() boolean
+  +enroll(String)
+}
+class AcademicRecord {
+  -double marks
+  +setMarks(double)
+  +getGrade() String
+  +getGradePoint() int
+}
+class Book {
+  -String isbn
+  -String title
+  -String author
+  -int totalCopies
+  -int availableCopies
+  +issueCopy()
+  +returnCopy()
+}
+class IssueRecord {
+  -String issueId
+  -LocalDate issueDate
+  -LocalDate dueDate
+  -LocalDate returnDate
+  +isOverdue(LocalDate) boolean
+  +getDaysOverdue(LocalDate) long
+}
+class Event {
+  -String eventId
+  -EventCategory category
+  -LocalDate date
+  -int capacity
+  -double fee
+  -int registeredCount
+  +isFull() boolean
+}
+class Registration {
+  -String registrationId
+  -TicketCategory ticketCategory
+  -RegistrationStatus status
+  +calculateAmount() double
+}
+class Notification {
+  -String recipient
+  -String message
+  -NotificationType type
+}
+
+Student "1" o-- "*" AcademicRecord
+AcademicRecord "*" --> "1" Course
+Course "*" --> "0..1" Faculty : instructor
+IssueRecord "*" --> "1" Book
+IssueRecord "*" --> "1" LibraryMember
+Registration "*" --> "1" Event
+Registration "*" --> "1" User : participant
+
+class Searchable~T~ {
+  <<interface>>
+  +findById(String) T
+  +search(String) List~T~
+}
+class Registrable {
+  <<interface>>
+  +register(String, String) String
+  +cancelRegistration(String, String)
+  +isRegistered(String, String) boolean
+}
+class Notifiable {
+  <<interface>>
+  +sendNotification(String, String, NotificationType) Notification
+  +getNotificationsFor(User) List~Notification~
+}
+class Payable {
+  <<interface>>
+  +calculateAmount() double
+  +getPaymentSummary() String
+}
+Payable <|.. Registration
+
+class UserService
+class AcademicService
+class LibraryService
+class EventService
+class NotificationService {
+  -Thread checkerThread
+  +startBackgroundChecker()
+  +runChecks() int
+}
+class ReportGenerator {
+  +generate(ReportType, User, String) String
+}
+class DataStore {
+  Object lock
+  ArrayList~User~ users
+  ArrayList~Book~ books
+  ArrayList~Course~ courses
+  ArrayList~Event~ events
+  ArrayList~Registration~ registrations
+  ArrayList~AcademicRecord~ academicRecords
+}
+
+Searchable <|.. UserService
+Searchable <|.. AcademicService
+Searchable <|.. LibraryService
+Searchable <|.. EventService
+Registrable <|.. AcademicService
+Registrable <|.. EventService
+Notifiable <|.. NotificationService
+
+UserService --> DataStore
+AcademicService --> DataStore
+LibraryService --> DataStore
+EventService --> DataStore
+NotificationService --> DataStore
+AcademicService ..> Notifiable
+LibraryService ..> Notifiable
+EventService ..> Notifiable
+ReportGenerator ..> UserService
+ReportGenerator ..> LibraryService
+ReportGenerator ..> EventService
+
+class SucmsException
+SucmsException <|-- InvalidIdException
+SucmsException <|-- DuplicateIdException
+SucmsException <|-- BookUnavailableException
+SucmsException <|-- EventFullException
+SucmsException <|-- CourseFullException
+SucmsException <|-- DuplicateRegistrationException
+SucmsException <|-- InvalidInputException
+SucmsException <|-- UnauthorizedActionException
+</pre>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "default", maxTextSize: 100000 });</script>
+</body>
+</html>
